@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Текстовый квест</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        #story {
+            margin-bottom: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Текстовый квест</h1>
+    <div id="story"></div>
+    <div id="choices"></div>
+
+    <script>
+        const storyElement = document.getElementById('story');
+        const choicesElement = document.getElementById('choices');
+
+        const story = {
+            start: {
+                text: "Вы находитесь в темном лесу. Куда вы хотите пойти?",
+                choices: {
+                    left: 'left',
+                    right: 'right'
+                }
+            },
+            left: {
+                text: "Вы встретили волка! Что вы будете делать?",
+                choices: {
+                    fight: 'fight',
+                    run: 'run'
+                }
+            },
+            right: {
+                text: "Вы нашли заброшенный дом. Что вы хотите сделать?",
+                choices: {
+                    enter: 'enter',
+                    leave: 'leave'
+                }
+            },
+            fight: {
+                text: "Вы сразились с волком и победили! Вы нашли выход из леса. Конец.",
+                choices: {}
+            },
+            run: {
+                text: "Вы убежали и вернулись домой. Конец.",
+                choices: {}
+            },
+            enter: {
+                text: "В доме вы нашли сокровища! Вы стали богатым. Конец.",
+                choices: {}
+            },
+            leave: {
+                text: "Вы покинули дом и вернулись в лес. Конец.",
+                choices: {}
+            }
+        };
+
+        function startGame() {
+            showStory('start');
+        }
+
+        function showStory(key) {
+            const currentStory = story[key];
+            storyElement.textContent = currentStory.text;
+            choicesElement.innerHTML = '';
+
+            for (const choice in currentStory.choices) {
+                const button = document.createElement('button');
+                button.textContent = choice.charAt(0).toUpperCase() + choice.slice(1);
+                button.onclick = () => showStory(currentStory.choices[choice]);
+                choicesElement.appendChild(button);
+            }
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
