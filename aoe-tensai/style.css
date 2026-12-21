@@ -1,0 +1,39 @@
+
+:root{--bg:#10141a;--pn:#1a212b;--tx:#e8edf3;--mu:#8a97a8;--ac:#e0a537;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#eef1f5;--pn:#fff;--tx:#18202b;--mu:#5d6b7c;--ac:#b97a05;color-scheme:light}}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--pn);flex-wrap:wrap}header b{color:var(--ac)}
+main{flex:1;display:flex;min-height:0}#map{flex:1;min-width:0;touch-action:none;cursor:grab;background:#eef3f7}
+aside{width:330px;background:var(--pn);padding:12px;overflow:auto;box-sizing:border-box}
+@media(max-width:800px){main{flex-direction:column}aside{width:auto;max-height:42%}}
+button,select,input{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid #3a4658;background:var(--bg);color:var(--tx)}
+button{cursor:pointer;background:var(--ac);color:#111;border:0;font-weight:600}button.g{background:var(--bg);color:var(--tx);border:1px solid #3a4658}
+h3{margin:12px 0 6px}.mu{color:var(--mu)}.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.mv{font-size:12px;padding:4px 0;border-bottom:1px solid #2a3442}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #0006}
+.ic{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+#auth{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9}
+#auth div{background:var(--pn);padding:22px;border-radius:12px;width:min(320px,88vw);display:flex;flex-direction:column;gap:10px}
+#P path{stroke:#000;stroke-width:.1;cursor:pointer;fill:#d1dbdd}#P path.ok{stroke:#fff;stroke-width:.35}#P path.at{stroke:#ff3b30;stroke-width:.35}#P path.sel{stroke:#ffb300;stroke-width:.7}
+#P .f_ger{fill:#999}#P .f_tur{fill:#ffffbf}#P .f_fra{fill:#1f78b4}#P .f_pol{fill:#ff7f00}#P .f_rus{fill:#ffff33}#P .f_bra{fill:#b2df8a}#P .f_eng{fill:#d73027}#P .f_chn{fill:#0f8554}#P .f_rom{fill:#88419d}#P .f_sho{fill:#41b6c4}#P .f_neu{fill:#d1dbdd}#P .f_rch{fill:#4d004b}#P .f_svf{fill:#cf597e}
+#P .f_bar{fill:url(#pbar)}#P .f_han{fill:url(#phan)}#P .f_jap{fill:url(#pjap)}
+#MK image{pointer-events:none}
+
+/* слои: города, дороги, морские пути, ресурсы */
+#LY .rd{fill:none;stroke:#8B4513;stroke-width:1.6px;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#LY .sr{fill:none;stroke:#00A6C7;stroke-width:1.8px;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}
+#LY.edit .rd,#LY.edit .sr{pointer-events:stroke;stroke-width:7px;opacity:.55}
+#LY image{cursor:pointer}#LY .lb{font-family:system-ui,sans-serif;font-weight:600;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+details{margin:8px 0}summary{cursor:pointer}label{white-space:nowrap}
+
+/* контейнер карты, метки городов и легенда (поверх карты) */
+#mw{flex:1;min-width:0;position:relative;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%}
+#LB{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cl{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1.25 system-ui,sans-serif;color:#1b1b1b;background:rgba(255,255,255,.92);border:1px solid #555;border-radius:4px;padding:1px 6px;box-shadow:0 1px 3px #0005;will-change:transform}
+.cl.cap{font-weight:800;border-color:#b8860b;background:#fff7d6}
+#lg{position:absolute;left:10px;bottom:10px;max-height:62%;max-width:70%;overflow:auto;background:rgba(18,24,32,.72);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.lt{font-weight:700;cursor:pointer;user-select:none;margin-bottom:2px}.lr{display:flex;align-items:center;gap:6px;padding:2px 0;white-space:nowrap}
+.lr img{width:22px;height:22px;border-radius:50%;object-fit:cover}.lr .mu{margin-left:auto;padding-left:12px;color:#cbd5e1}
+.lgbar{background:radial-gradient(#535353 28%,transparent 30%) 0 0/5px 5px,#bf812d}
+.lghan{background:repeating-linear-gradient(45deg,#3264c8 0 2.5px,#fff 2.5px 5px)}.lgjap{background:radial-gradient(#e02020 28%,transparent 30%) 0 0/5px 5px,#fafcfd}
+.rlist{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}.rl{display:flex;align-items:center;gap:4px}.rl .ic{width:22px;height:22px}

@@ -1,0 +1,1 @@
+{"name":"aoe-tensai","version":"2.0.0","scripts":{"start":"node Server.js"},"engines":{"node":">=18"}}

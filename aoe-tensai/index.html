@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Эпоха империй: Тенсай — карта</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Интерактивная карта Эпохи империй Tensai: регионы, города, дороги, морские пути и ресурсы.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><b>⚔ Эпоха империй: Тенсай</b><span id="who" class="mu"></span><span id="rd"></span><span id="msg" style="color:#f90"></span><input id="q" placeholder="Найти регион…" style="width:140px"><button class="g" id="zi">＋</button><button class="g" id="zo">－</button><span style="flex:1"></span><span id="ctl"></span></header>
+<main><div id="mw"><svg id="map" viewBox="0 0 1220 615"><defs>
+<pattern id="pbar" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><rect width="1.6" height="1.6" fill="#bf812d"/><circle cx=".8" cy=".8" r=".3" fill="#535353"/></pattern>
+<pattern id="phan" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="1.4" fill="#fff"/><rect width="1.4" height=".7" fill="#3264c8"/></pattern>
+<pattern id="pjap" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><rect width="1.6" height="1.6" fill="#fafcfd"/><circle cx=".8" cy=".8" r=".3" fill="#e02020"/></pattern></defs>
+<g id="P"></g><g id="LY"></g><g id="MK"></g></svg><div id="LB"></div><div id="lg"></div></div><aside id="side"></aside></main>
+<div id="auth" style="display:none"><div><b style="font-size:18px">Вход в игру</b><input id="lu" placeholder="Логин" autocomplete="username"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><div class="row"><button id="bl">Войти</button><button id="br" class="g">Создать аккаунт</button><button id="bc" class="g" onclick="document.getElementById('auth').style.display='none'">Закрыть</button></div><span id="le" style="color:#f66"></span></div></div>
+<noscript>Для работы карты нужен JavaScript.</noscript>
+<script src="config.js"></script>
+<!-- [старое] <script type="module" src="app.js"></script> -->
+<!-- данные подключаются обычными скриптами: сайт работает на GitHub Pages и даже при открытии index.html с диска -->
+<script src="data/geo.js"></script><script src="data/paths.js"></script><script src="data/map.js"></script>
+<script src="app.js"></script>
+</body></html>
